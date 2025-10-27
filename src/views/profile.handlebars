@@ -1,0 +1,13 @@
+<h2>Perfil del usuario</h2>
+
+{{#if user}}
+  <p><strong>Nombre:</strong> {{user.first_name}} {{user.last_name}}</p>
+  <p><strong>Email:</strong> {{user.email}}</p>
+  <p><strong>Edad:</strong> {{user.age}}</p>
+  <a href="/api/sessions/logout">Cerrar sesión</a>
+{{else}}
+  <p>No hay usuario logueado.</p>
+  <a href="/login">Iniciar sesión</a>
+{{/if}}
+
+<a href="/">Volver al inicio</a>
