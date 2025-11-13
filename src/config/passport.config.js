@@ -7,6 +7,7 @@ import { cookieExtractor } from "../utils/cookieExtractor.js";
 import dotenv from "dotenv";
 
 dotenv.config();
+
 const LocalStrategy = local.Strategy;
 
 const JWT_OPTIONS = {
@@ -22,11 +23,14 @@ passport.use(
     async (req, email, password, done) => {
       try {
         const { first_name, last_name, age } = req.body;
-        const exists = await User.findOne({ email });
-        if (exists) return done(null, false, { message: "El usuario ya existe" });
 
-        // HashSync
-        const hashed = bcrypt.hashSync(password, 10);
+        const exists = await User.findOne({ email });
+        if (exists)
+          return done(null, false, { message: "El usuario ya existe" });
+
+        const hashed = await bcrypt.hash(password, 10);
+
+        // Crear el usuario
         const newUser = await User.create({
           first_name,
           last_name,
@@ -34,6 +38,7 @@ passport.use(
           age,
           password: hashed,
         });
+
         return done(null, newUser);
       } catch (err) {
         return done(err);
@@ -42,7 +47,7 @@ passport.use(
   )
 );
 
-// Login
+//Login
 passport.use(
   "login",
   new LocalStrategy(
@@ -50,10 +55,12 @@ passport.use(
     async (email, password, done) => {
       try {
         const user = await User.findOne({ email });
+
         if (!user)
           return done(null, false, { message: "Usuario no encontrado" });
 
-        const valid = bcrypt.compareSync(password, user.password);
+        const valid = await bcrypt.compare(password, user.password);
+
         if (!valid)
           return done(null, false, { message: "Contraseña incorrecta" });
 
@@ -65,13 +72,15 @@ passport.use(
   )
 );
 
-// Lógica para extraer el token desde cookie
+// current con JWT
 passport.use(
   "current",
   new JwtStrategy(JWT_OPTIONS, async (payload, done) => {
     try {
       const user = await User.findById(payload.id).lean();
-      if (!user) return done(null, false, { message: "Usuario no válido" });
+      if (!user)
+        return done(null, false, { message: "Usuario no válido" });
+
       return done(null, user);
     } catch (err) {
       return done(err, false);

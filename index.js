@@ -1,9 +1,9 @@
 import express from "express";
-import mongoose from "mongoose";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import { engine } from "express-handlebars";
 import passport from "./src/config/passport.config.js";
+import { connectDB } from "./src/config/db.config.js";
 import sessionsRouter from "./src/routes/sessions.router.js";
 import usersRouter from "./src/routes/users.router.js";
 import viewsRouter from "./src/routes/views.router.js";
@@ -13,6 +13,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -28,18 +29,18 @@ app.use("/", viewsRouter);
 app.use("/api/sessions", sessionsRouter);
 app.use("/api/users", usersRouter);
 
-app.get("/", (req, res) => {
-  res.render("home");
-});
+// Inicialización del servidor
+async function initServer() {
+  try {
+    await connectDB();
 
-// Conexión a MongoDB y arranque del servidor
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
     app.listen(PORT, () =>
-      console.log(`Servidor corriendo en http://localhost:${PORT}`)
+      console.log(`Servidor funcionando en http://localhost:${PORT}`)
     );
-  })
-  .catch((err) => {
-    console.error("Error en la conexión a Mongo:", err);
-  });
+  } catch (err) {
+    console.error("No se pudo iniciar el servidor:", err);
+    process.exit(1);
+  }
+}
+
+initServer();
