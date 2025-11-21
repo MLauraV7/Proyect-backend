@@ -1,19 +1,30 @@
 import passport from "passport";
 import { generateToken } from "../config/jwt.config.js";
+import { UserDTO } from "../dtos/user.dto.js";
 
 export const registerController = (req, res, next) => {
-  // passport "register"
-  passport.authenticate("register", (err, user, info) => {
+  passport.authenticate("register", async (err, user, info) => {
     if (err) return next(err);
-    if (!user)
-      return res
-        .status(400)
-        .json({ message: info?.message || "Error al registrarse" });
 
-    const { _id, first_name, last_name, email, age, role, cart } = user;
-    res
-      .status(201)
-      .json({ id: _id, first_name, last_name, email, age, role, cart });
+    if (!user) {
+      return res.status(400).render("register", {
+        error: info?.message || "Error al registrarse",
+      });
+    }
+
+    if (req.headers["content-type"] === "application/json") {
+      return res.status(201).json({
+        message: "Usuario registrado",
+        user: {
+          id: user._id,
+          email: user.email,
+          role: user.role,
+          cart: user.cart,
+        },
+      });
+    }
+
+    return res.redirect("/login");
   })(req, res, next);
 };
 
@@ -43,8 +54,6 @@ export const loginController = (req, res, next) => {
 export const currentController = (req, res) => {
   if (!req.user) return res.status(401).json({ message: "No autenticado" });
 
-  const { _id, first_name, last_name, email, age, role, cart } = req.user;
-  res.json({
-    user: { id: _id, first_name, last_name, email, age, role, cart },
-  });
+  const dto = new UserDTO(req.user);
+  res.json({ user: dto });
 };

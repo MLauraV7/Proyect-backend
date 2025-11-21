@@ -1,33 +1,40 @@
-<!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>{{title}}</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      margin: 0;
-      padding: 20px;
-    }
-    nav {
-      background: #333;
-      color: #fff;
-      padding: 10px;
-    }
-    nav a {
-      color: white;
-      margin-right: 15px;
-      text-decoration: none;
-    }
-  </style>
-</head>
-<body>
-  <nav>
-    <a href="/">Inicio</a>
-    <a href="/register">Registro</a>
-    <a href="/login">Login</a>
-  </nav>
-  {{{body}}}
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{title}}</title>
+    <style>
+      body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0;
+      padding: 20px; } 
+      nav { background: #333; color: #fff; padding: 10px; } 
+      nav a { color: white; margin-right: 15px; text-decoration: none; } 
+      .cart-row { display:flex; gap:16px; align-items:center;
+      padding:8px 0; border-bottom:1px solid #eee; } 
+      .cart-row img {
+      width:100px; height:70px; object-fit:cover; border-radius:4px; } 
+      .cart-row
+      .info { flex:1; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/products">Productos</a>
+
+      {{#if user}}
+        {{#if user.cart}}
+          <a href="/cart/{{user.cart}}">Mi carrito</a>
+        {{/if}}
+
+        <a href="/profile">Mi perfil</a>
+
+        <span style="margin-left:10px; color:#fff;">Hola,
+          {{user.first_name}}</span>
+      {{else}}
+        <a href="/register">Registro</a>
+        <a href="/login">Login</a>
+      {{/if}}
+    </nav>
+
+    {{{body}}}
+  </body>
 </html>

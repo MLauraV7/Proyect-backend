@@ -1,0 +1,22 @@
+<h1>Productos</h1>
+
+<div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:16px;">
+  {{#each products}}
+    <article style="width:260px; background:white; padding:12px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.08);">
+      <h3>{{this.title}}</h3>
+      <p style="font-size:0.9rem; min-height:40px">{{this.description}}</p>
+      <p><strong>Precio:</strong> ${{this.price}}</p>
+      <p><strong>Stock:</strong> {{this.stock}}</p>
+
+      {{#if this.thumbnails}}
+        <div style="height:140px; overflow:hidden; margin-bottom:8px;">
+          <img src="{{this.thumbnails.[0]}}" alt="{{this.title}}" style="width:100%; object-fit:cover;" />
+        </div>
+      {{/if}}
+
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <a href="/products/{{this._id}}" style="padding:8px 10px; background:#bb7bf7; color:white; border-radius:6px; text-decoration:none;">Ver</a>
+      </div>
+    </article>
+  {{/each}}
+</div>

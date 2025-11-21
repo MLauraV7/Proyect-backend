@@ -1,0 +1,47 @@
+<h1>Agregar Producto</h1>
+
+<form action="/api/products" method="POST" style="max-width:600px;">
+  <label>Título</label><br />
+  <input
+    name="title"
+    required
+    style="width:100%; padding:8px; margin-bottom:8px;"
+  />
+
+  <label>Descripción</label><br />
+  <textarea
+    name="description"
+    style="width:100%; padding:8px; margin-bottom:8px;"
+  ></textarea>
+
+  <label>Precio</label><br />
+  <input
+    name="price"
+    type="number"
+    step="0.01"
+    required
+    style="width:100%; padding:8px; margin-bottom:8px;"
+  />
+
+  <label>Stock</label><br />
+  <input
+    name="stock"
+    type="number"
+    required
+    style="width:100%; padding:8px; margin-bottom:8px;"
+  />
+
+  <label>Thumbnail (URL)</label><br />
+  <input
+    name="thumbnails"
+    placeholder="https://..."
+    style="width:100%; padding:8px; margin-bottom:12px;"
+  />
+
+  <button
+    type="submit"
+    style="padding:10px 14px; background:#990bff; color:white; border-radius:6px;"
+  >Crear Producto</button>
+</form>
+
+<a href="/products" style="display:inline-block; margin-top:12px;">← Volver</a>

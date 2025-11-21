@@ -7,6 +7,8 @@ import { connectDB } from "./src/config/db.config.js";
 import sessionsRouter from "./src/routes/sessions.router.js";
 import usersRouter from "./src/routes/users.router.js";
 import viewsRouter from "./src/routes/views.router.js";
+import cartsRouter from "./src/routes/carts.router.js";
+import productsRouter from "./src/routes/products.router.js";
 
 dotenv.config();
 
@@ -23,11 +25,14 @@ app.use(passport.initialize());
 app.engine("handlebars", engine());
 app.set("view engine", "handlebars");
 app.set("views", "./src/views");
+app.use(express.static("public"));
 
 // Rutas
 app.use("/", viewsRouter);
 app.use("/api/sessions", sessionsRouter);
 app.use("/api/users", usersRouter);
+app.use("/api/carts", cartsRouter);
+app.use("/api/products", productsRouter);
 
 // Inicialización del servidor
 async function initServer() {

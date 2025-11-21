@@ -4,10 +4,16 @@
   <p><strong>Nombre:</strong> {{user.first_name}} {{user.last_name}}</p>
   <p><strong>Email:</strong> {{user.email}}</p>
   <p><strong>Edad:</strong> {{user.age}}</p>
-  <a href="/api/sessions/logout">Cerrar sesión</a>
+  <p><strong>Rol:</strong> {{user.role}}</p>
+  <p><strong>Carrito ID:</strong> {{user.cart}}</p>
+  
+  <a href="/cart/{{user.cart}}">Ver mi carrito</a>
+  <a href="/products">Ver productos</a><br>
+  <form action="/api/sessions/logout" method="POST" style="margin-top:10px;">
+  <button type="submit">Cerrar sesión</button>
+  </form>
+
 {{else}}
   <p>No hay usuario logueado.</p>
   <a href="/login">Iniciar sesión</a>
 {{/if}}
-
-<a href="/">Volver al inicio</a>

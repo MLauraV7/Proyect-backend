@@ -17,4 +17,14 @@ router.get(
   currentController
 );
 
+router.post("/logout", (req, res) => {
+  res.clearCookie(process.env.COOKIE_NAME, {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+  });
+
+  return res.redirect("/login");
+});
+
 export default router;
